@@ -1,0 +1,14 @@
+node_modules/
+dist/
+artifacts/
+film/cache/
+film/clips/
+.env*
+*.p12
+*.jks
+*.keystore
+signing/
+.openai/
+*.log
+Thumbs.db
+

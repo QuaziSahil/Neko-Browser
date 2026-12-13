@@ -1,0 +1,54 @@
+// Copy only release artifacts. A QR is emitted only for a tested, public HTTPS page.
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {strict as assert} from 'node:assert';
+import QRCode from 'qrcode';
+import {PNG} from 'pngjs';
+import jsQR from 'jsqr';
+import {zipSync} from 'fflate';
+const apk='downloads/Neko-2.0.apk';
+const allowed=['index.html','app.js','style.css','responsive.css','_headers',apk,
+ ...'Aggressive.png Home.png Reader.png Page.png Shields.png cat.svg clouds.svg core.js impact.svg mark.svg neko.mp4 neko.vtt night.svg outfit.woff2 poster.webp streak.svg vista.svg'.split(' ').map(n=>'media/'+n),
+ ...'Apache-2 Credits GPL-3 Outfit QRCode Readability Sakuga Three ZXing-NOTICE'.split(' ').map(n=>'notices/'+n+'.txt')];
+const hash=b=>createHash('sha256').update(b).digest('hex');
+function verify(b){
+ assert.equal(b.length,1578095);assert.equal(hash(b),'a4384f002eaf26f6ac11cfd4d442539ff6a565285a800f368b7a6b570a0c7864');assert.equal(b.slice(0,2).toString(),'PK')
+}
+const files=Object.fromEntries(allowed.map(n=>[n,fs.readFileSync('site/'+n)]));verify(files[apk]);
+let html=files['index.html'].toString();
+const siteURL=process.argv[2]||process.env.SITE_URL;
+if(siteURL){
+ const base=new URL(siteURL);
+ assert.ok(base.protocol==='https:'&&!base.search&&!base.hash&&!base.username&&!base.password&&base.pathname.endsWith('/'),'Provide the HTTPS site root with a trailing slash');
+ const home=await fetch(base,{redirect:'error'});
+ assert.ok(home.ok&&(await home.text()).includes('Neko Browser 2.0'));
+ const release=await fetch(new URL(apk,base),{redirect:'error'});assert.ok(release.ok);
+ verify(Buffer.from(await release.arrayBuffer()));
+ const link=new URL('#install',base).href;
+ const qr=files['media/install.png']=await QRCode.toBuffer(link,{width:480,margin:4,errorCorrectionLevel:'M',color:{dark:'#211d49ff',light:'#ffffffff'}});
+ const img=PNG.sync.read(qr);
+ assert.equal(jsQR(new Uint8ClampedArray(img.data),img.width,img.height).data,link);
+ html=html.replace('<!--QR-->','<figure class="qr"><img width="480" height="480" src="./media/install.png" loading="lazy" alt="Scan to open the Neko Android download page"><figcaption>Open on your phone</figcaption></figure>');
+ console.log('Verified target and decoded QR',link);
+}
+files['index.html']=Buffer.from(html);
+for(const m of html.matchAll(/(?:href|src)="\.\/([^"]+)"/g))assert.ok(files[m[1]],'Missing '+m[1]);
+for(const [n,b] of Object.entries(files)){
+ if(/\.(js|css|txt|svg|html|vtt)$/.test(n))assert.ok(!/Neko\.post\(|window\.Neko\b|[A-Za-z]:[\\/](?:Users|Projects)\b|password\.txt|\.p12\b|Neko-2\.0-Source|Website-Prompt/.test(b.toString()),'Unexpected private content in '+n);
+ assert.ok(b.length,'Empty asset '+n);
+}
+fs.mkdirSync('dist',{recursive:true});
+for(const n of fs.readdirSync('dist',{recursive:true})){
+ const f=path.join('dist',n),key=n.replaceAll('\\','/');
+ if(fs.lstatSync(f).isDirectory())continue;
+ if(key==='media/install.png'&&!files[key])fs.unlinkSync(f);
+ else assert.ok(Object.hasOwn(files,key)&&!fs.lstatSync(f).isSymbolicLink(),'Unexpected file in dist: '+n);
+}
+for(const [n,b] of Object.entries(files)){
+ fs.mkdirSync(path.dirname('dist/'+n),{recursive:true});fs.writeFileSync('dist/'+n,b);
+}
+fs.mkdirSync('artifacts',{recursive:true});
+fs.writeFileSync('artifacts/neko-site.zip',zipSync(files,{level:6}));
+console.log('Release checked.',Object.keys(files).length,'files.',hash(files[apk]));
+
