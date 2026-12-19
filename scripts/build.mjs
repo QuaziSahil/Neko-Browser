@@ -8,7 +8,14 @@ import {PNG} from 'pngjs';
 import jsQR from 'jsqr';
 import {zipSync} from 'fflate';
 const apk='downloads/Neko-2.0.apk';
-const allowed=['index.html','app.js','style.css','responsive.css','_headers',apk,
+const feed='downloads/latest.json';
+const latest=JSON.parse(fs.readFileSync('site/'+feed,'utf8'));
+assert.equal(latest.package,'app.neko.browser');
+assert.match(latest.version,/^\d{1,3}(\.\d{1,3}){2}$/);
+assert.ok(Number.isSafeInteger(latest.code)&&latest.code>=10);
+const current='downloads/Neko-'+latest.version+'.apk';
+assert.equal(latest.url,'https://nekobrowser.vercel.app/'+current);
+const allowed=['index.html','app.js','style.css','responsive.css','_headers',apk,feed,current,
  ...'Aggressive.png Home.png Reader.png Page.png Shields.png cat.svg clouds.svg core.js impact.svg mark.svg neko.mp4 neko.vtt night.svg outfit.woff2 poster.webp streak.svg vista.svg'.split(' ').map(n=>'media/'+n),
  ...'Apache-2 Credits GPL-3 Outfit QRCode Readability Sakuga Three ZXing-NOTICE'.split(' ').map(n=>'notices/'+n+'.txt')];
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -16,6 +23,12 @@ function verify(b){
  assert.equal(b.length,1578095);assert.equal(hash(b),'a4384f002eaf26f6ac11cfd4d442539ff6a565285a800f368b7a6b570a0c7864');assert.equal(b.slice(0,2).toString(),'PK')
 }
 const files=Object.fromEntries(allowed.map(n=>[n,fs.readFileSync('site/'+n)]));verify(files[apk]);
+assert.ok(files[feed].length<=8192);
+assert.ok(latest.bytes>0 && latest.bytes<2000000);
+assert.equal(files[current].length,latest.bytes);
+assert.equal(hash(files[current]),latest.sha256);
+assert.equal(files[current].slice(0,2).toString(),'PK');
+console.log('Browser update',latest.version,latest.bytes,latest.sha256);
 let html=files['index.html'].toString();
 const siteURL=process.argv[2]||process.env.SITE_URL;
 if(siteURL){

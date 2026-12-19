@@ -1,0 +1,9 @@
+{
+  "package": "app.neko.browser",
+  "version": "2.4.0",
+  "code": 10,
+  "bytes": 1844214,
+  "sha256": "bbe35c6f4b208c4696781276db3f582c6344721bf3cb2fb9029c711815a9fd04",
+  "notes": "Scan QR codes inside Neko, try Ultra Shields, set a private tab timer and keep supported audio playing with the screen off.",
+  "url": "https://nekobrowser.vercel.app/downloads/Neko-2.4.0.apk"
+}
