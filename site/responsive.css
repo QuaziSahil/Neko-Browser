@@ -47,7 +47,7 @@
  .night>div,.night b{font-size:.9rem;gap:5px}
  #private .wrap{gap:5%}
  #private .night>div{padding-inline:12px}
- #features{grid-template-columns:1fr 1fr;gap:5%}
+ #bento{grid-template-columns:1fr 1fr;gap:5%}
  h2{font-size:5.2vw}
  #install .wrap{grid-template-columns:1fr 1fr}
  .qr{display:none}
@@ -96,7 +96,7 @@
  .pad{padding-block:54px}
  h2{font-size:clamp(2.42rem,10vw,3.2rem)}
  .center svg{width:.53em;height:.75em;translate:2px -9px}
- .demo,#private>.wrap,#features,#install>.wrap,.faq{display:flex;flex-direction:column;align-items:stretch;gap:35px}
+ .demo,#private>.wrap,#bento,#install>.wrap,.faq{display:flex;flex-direction:column;align-items:stretch;gap:35px}
  .demo{margin-top:31px;gap:28px}
  .demo-art{width:min(100%,395px);margin:auto}
  .demo-phone{width:58%;max-width:234px;padding:6px;border-width:3px}
@@ -113,12 +113,11 @@
  #private>.wrap{gap:13px}
  #private figure{max-width:430px;margin:auto}
  #private figcaption{font-size:.9rem}
- #features ul{margin-top:27px}
- #features li{gap:12px;margin-top:18px}
- #features h3{font-size:1.21rem}
- #features p{font-size:1rem}
+ #bento ul{margin-top:27px}
+ #bento li{gap:12px;margin-top:18px}
+ #bento h3{font-size:1.21rem}
+ #bento p{font-size:1rem}
  .poster span{width:59px;height:59px;font-size:1.75rem}
- #features figcaption{font-size:1rem}
  .install-get p{font-size:1.06rem}
  .install-get .action{font-size:1.06rem}
  .faq{gap:24px}
@@ -159,3 +158,71 @@
  .demo-phone{width:54%;max-width:204px}
 }
 @media(max-width:340px){.choice h3 button span{display:none}}
+@media(max-width:1190px){
+ nav{gap:18px;margin:0;font-size:1rem}
+ .navbar{gap:16px}
+ .tools{gap:17px}
+ .levels{display:grid;grid-template-columns:1fr 1fr}
+ .film-card .poster span{bottom:10px;left:10px}
+ #install .wrap{grid-template-columns:1fr 1.2fr minmax(0,145px)}
+}
+@media(max-width:980px){
+ #install .wrap{grid-template-columns:1fr 1fr}
+ .hero-phone{width:37%}
+ .tab-burst span:last-child{right:4%;top:48%}
+ .tab-burst span:first-child{bottom:8%}
+ .shots{grid-template-columns:1fr 1fr;gap:32px 5%}
+ .heading>p{font-size:1rem;max-width:300px}
+ .cinema{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 5%}
+ .cinema .film-card{grid-column:span 1}
+ .film-card .poster{height:33cqw}
+ .film-card .poster span{width:40px;height:40px;font-size:1rem}
+ #bento{grid-template-columns:1fr 1fr;gap:5%}
+ #bento h2+p{font-size:1.13rem}
+}
+@media(max-width:740px){
+ .hero .intro p{max-width:24em}
+ .hero-phone{width:39.5%}
+ .tab-burst span{font-size:clamp(10px,2.6vw,14px);border-width:2px}
+ .tab-burst span:first-child{bottom:11%;left:22%}
+ .tab-burst span:last-child{right:8.5%}
+ .heading{display:block;margin-bottom:26px}
+ .heading>p{margin-top:15px;max-width:33em}
+ .heading>p br{display:none}
+ .heading .kicker{font-size:.82rem}
+ .shots p{font-size:1rem}
+ .how summary{padding-top:9px}
+ .how>div{font-size:.96rem}
+ #bento{gap:46px}
+ #bento .mini{margin-left:0}
+ .trip-art{width:min(97%,465px);margin:auto}
+ .film-card figcaption{margin-top:16px}
+ .film-card p{font-size:.94rem}
+ .film-card figcaption small{font-size:.69rem;letter-spacing:.06em}
+ .film-card .poster{border-radius:15px;border-width:2px}
+ .levels{display:flex}
+ .levels button{font-size:.88rem}
+ #install .wrap{gap:29px}
+ #preview .movie-top b{font-size:1.05rem}
+}
+@media(max-width:570px){
+ .shots{grid-template-columns:1fr;gap:28px}
+ .panel-shot{aspect-ratio:1.88;margin-bottom:20px}
+ .shots h3{font-size:1.55rem}
+ .cinema .wide{grid-column:1/-1}
+ .cinema .film-card:nth-child(5){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+ .film-card:nth-child(5) figcaption{margin:0}
+ .film-card.wide .poster{height:56cqw}
+ .film-card.tall .poster{height:66cqw}
+ .film-card.tall h3{font-size:1.2rem}
+ .film-card .poster small{bottom:10px;right:9px}
+ nav{gap:4px 17px;justify-content:center}
+ nav a{padding-block:8px}
+}
+@media(max-width:375px){
+ .levels{display:grid}
+ .tools{gap:7px}
+ .tools .get{padding-inline:.73em}
+ .hero .intro p{max-width:95%}
+ .tab-burst span:last-child{right:7%}
+}

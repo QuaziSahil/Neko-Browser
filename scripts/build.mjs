@@ -7,7 +7,7 @@ import QRCode from 'qrcode';
 import {PNG} from 'pngjs';
 import jsQR from 'jsqr';
 import {zipSync} from 'fflate';
-const apk='downloads/Neko-2.0.apk';
+const archive='downloads/Neko-2.0.apk';
 const feed='downloads/latest.json';
 const latest=JSON.parse(fs.readFileSync('site/'+feed,'utf8'));
 assert.equal(latest.package,'app.neko.browser');
@@ -15,35 +15,50 @@ assert.match(latest.version,/^\d{1,3}(\.\d{1,3}){2}$/);
 assert.ok(Number.isSafeInteger(latest.code)&&latest.code>=10);
 const current='downloads/Neko-'+latest.version+'.apk';
 assert.equal(latest.url,'https://nekobrowser.vercel.app/'+current);
-const allowed=['index.html','app.js','style.css','responsive.css','_headers',apk,feed,current,
- ...'Aggressive.png Home.png Reader.png Page.png Shields.png cat.svg clouds.svg core.js impact.svg mark.svg neko.mp4 neko.vtt night.svg outfit.woff2 poster.webp streak.svg vista.svg'.split(' ').map(n=>'media/'+n),
+const films=['premiere','bento','trip','announce','sakuga','neko'];
+const allowed=['index.html','app.js','style.css','responsive.css','_headers',archive,feed,current,
+ ...films.flatMap(id=>['media/'+id+'.mp4','media/'+id+'.vtt','media/'+(id==='neko'?'launch':id)+'.webp']),
+ ...'morning scan standard strong ultra custom privacy art listen updater tabs spaces board'.split(' ').map(n=>'media/'+n+'.webp'),
+ ...'Aggressive.png Home.png Reader.png Page.png Shields.png cat.svg clouds.svg core.js impact.svg mark.svg night.svg outfit.woff2 poster.webp streak.svg vista.svg'.split(' ').map(n=>'media/'+n),
  ...'Apache-2 Credits GPL-3 Outfit QRCode Readability Sakuga Three ZXing-NOTICE'.split(' ').map(n=>'notices/'+n+'.txt')];
 const hash=b=>createHash('sha256').update(b).digest('hex');
-function verify(b){
+function verifyArchive(b){
  assert.equal(b.length,1578095);assert.equal(hash(b),'a4384f002eaf26f6ac11cfd4d442539ff6a565285a800f368b7a6b570a0c7864');assert.equal(b.slice(0,2).toString(),'PK')
 }
-const files=Object.fromEntries(allowed.map(n=>[n,fs.readFileSync('site/'+n)]));verify(files[apk]);
+const files=Object.fromEntries(allowed.map(n=>[n,fs.readFileSync('site/'+n)]));verifyArchive(files[archive]);
 assert.ok(files[feed].length<=8192);
 assert.ok(latest.bytes>0 && latest.bytes<2000000);
 assert.equal(files[current].length,latest.bytes);
 assert.equal(hash(files[current]),latest.sha256);
 assert.equal(files[current].slice(0,2).toString(),'PK');
 console.log('Browser update',latest.version,latest.bytes,latest.sha256);
-let html=files['index.html'].toString();
-const siteURL=process.argv[2]||process.env.SITE_URL;
-if(siteURL){
+// Render the current version into static HTML so downloads also work without JavaScript.
+const values={version:latest.version,sha256:latest.sha256,size:(latest.bytes/1e6).toFixed(2)+' MB'};
+let html=files['index.html'].toString().replace(/\{\{(version|sha256|size)\}\}/g,(_,key)=>values[key]);
+assert.ok(!html.includes('{{') && html.includes('<code>'+values.sha256+'</code>'));
+const links=[...html.matchAll(/href="([^"]+\.apk)" download="([^"]+)"/g)];
+assert.equal(links.length,3);
+for(const [,href,filename] of links){
+ assert.equal(href,'./'+current);
+ assert.equal(filename,path.basename(current));
+}
+const picks=new Set([...html.matchAll(/data-film="([^"]+)"/g)].map(m=>m[1]));
+assert.deepEqual(picks,new Set(films));
+for(const id of films){
+ assert.ok(files['media/'+id+'.vtt'].toString().startsWith('WEBVTT'));
+ assert.equal(files['media/'+id+'.mp4'].subarray(4,8).toString(),'ftyp');
+}
+files._headers=Buffer.from(files._headers.toString().replaceAll('{{version}}',latest.version));
+const siteURL=process.argv[2]||process.env.SITE_URL||'https://nekobrowser.vercel.app/';
+{
  const base=new URL(siteURL);
  assert.ok(base.protocol==='https:'&&!base.search&&!base.hash&&!base.username&&!base.password&&base.pathname.endsWith('/'),'Provide the HTTPS site root with a trailing slash');
- const home=await fetch(base,{redirect:'error'});
- assert.ok(home.ok&&(await home.text()).includes('Neko Browser 2.0'));
- const release=await fetch(new URL(apk,base),{redirect:'error'});assert.ok(release.ok);
- verify(Buffer.from(await release.arrayBuffer()));
  const link=new URL('#install',base).href;
  const qr=files['media/install.png']=await QRCode.toBuffer(link,{width:480,margin:4,errorCorrectionLevel:'M',color:{dark:'#211d49ff',light:'#ffffffff'}});
  const img=PNG.sync.read(qr);
  assert.equal(jsQR(new Uint8ClampedArray(img.data),img.width,img.height).data,link);
  html=html.replace('<!--QR-->','<figure class="qr"><img width="480" height="480" src="./media/install.png" loading="lazy" alt="Scan to open the Neko Android download page"><figcaption>Open on your phone</figcaption></figure>');
- console.log('Verified target and decoded QR',link);
+ console.log('Decoded install QR',link);
 }
 files['index.html']=Buffer.from(html);
 for(const m of html.matchAll(/(?:href|src)="\.\/([^"]+)"/g))assert.ok(files[m[1]],'Missing '+m[1]);
@@ -63,5 +78,5 @@ for(const [n,b] of Object.entries(files)){
 }
 fs.mkdirSync('artifacts',{recursive:true});
 fs.writeFileSync('artifacts/neko-site.zip',zipSync(files,{level:6}));
-console.log('Release checked.',Object.keys(files).length,'files.',hash(files[apk]));
+console.log('Release checked.',Object.keys(files).length,'files.',hash(files[current]));
 

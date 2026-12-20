@@ -1,6 +1,6 @@
-Neko Browser 2.0 • website, launch film and Android release
+Neko Browser • website, films and Android release
 
-Neko artwork, screenshots and recordings are from Neko Browser 2.0.
+Neko artwork, interface previews with sample data, screenshots and recordings by Neko Studio. The concept films and original launch campaign show earlier designs.
 The film was rendered from code with an original synthesized soundtrack.
 The app recordings were trimmed and retimed. Incognito on this site is an
 illustration. No private tabs were recorded. Home shortcut icons and marks
@@ -40,8 +40,7 @@ https://github.com/soldair/node-qrcode
 
 Android components
 HaGeZi Multi LIGHT, Domains Wildcard, version 2026.1213.0743.23,
-13 December 2026. The original list is included in the APK as
-assets/light.txt, in its editable text format. GPL-3.0 (GPL-3.txt).
+13 December 2026. The APK includes the packed entries in assets/domains.dat and metadata in assets/light.txt. GPL-3.0 (GPL-3.txt).
 https://github.com/hagezi/dns-blocklists
 
 Mozilla Readability 0.6.0, including Arc90 code. Readability.txt and Apache-2.txt.

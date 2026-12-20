@@ -1,6 +1,6 @@
-# Neko Browser 2.0
+# Neko Browser 2.4.0
 
-This repository contains the launch website, the signed 2.0 APK, two finished 20-second films and their renderer. Keep this repository private. The Android development project and signing files are separate.
+The Android website includes six films, interactive demos, screen previews, the signed APK and its release feed. Keep the Android development project and signing files separate.
 
 ## Run and test
 
@@ -22,22 +22,15 @@ The build verifies the APK, checks the static asset list and creates `dist/` and
 
 ## Publish
 
-Upload only the contents of `dist/` to a static HTTPS host that serves anonymous binary downloads. All links are relative. For a subdirectory deployment, adjust the paths in `site/_headers` before building. On hosts without support for that file, configure the APK path to use `application/vnd.android.package-archive` and attachment filename `Neko-2.0.apk`. Avoid SPA rewrites for missing media.
-
-On first publication use the plain build. Once the public site and APK both work, build again with the HTTPS site root including its trailing slash.
-
-```powershell
-npm run build -- $env:SITE_URL
-```
-
-The URL option verifies anonymous downloads and a decoded QR before adding a desktop QR for the installation section. Upload the refreshed build. Use `npm test -- $env:SITE_URL` to test the public site. Set SITE_URL only when a verified target exists.
+The production build serves dist/ on https://nekobrowser.vercel.app/. Run npm run build and npm test before pushing. After deployment, run npm test -- https://nekobrowser.vercel.app/ to check the public release.
 
 ## Signed release
 
-- Package `app.neko.browser` · version 2.0 · version code 2 · Android 9+
-- File `site/downloads/Neko-2.0.apk` · 1,578,095 bytes
-- SHA-256 `a4384f002eaf26f6ac11cfd4d442539ff6a565285a800f368b7a6b570a0c7864`
-- Signing certificate SHA-256 `18bf1fe6e1a51711704f1e4135e7f6e4bdddaa556c77e018743d172f1cc23ff1`
+The signed Neko-2.4.0.apk is build 10 for Android 9+ and contains 1,844,214 bytes. The build reads site/downloads/latest.json to render the version, size, three download links and SHA-256. Keep the versioned APK and the feed together when publishing. The source HTML is a build template. The previous launch APK remains available to old links.
+
+## Film gallery
+
+The featured 2.4.0 film, Tab Bento, One Trip Twelve Tabs, Sakuga, the announcement and the original film are in site/media. Each MP4 has an English WebVTT track. Only posters load before playback.
 
 ## Launch films
 
@@ -60,4 +53,3 @@ ffmpeg -y -i film/export/neko-wide.jpg -c:v libwebp -quality 88 site/media/poste
 ```
 
 Update the WebVTT file if shot timings change. Rebuild and retest before publishing.
-

@@ -1,5 +1,5 @@
 {
-  "name":"neko-launch", "private":true, "version":"2.0.0","type":"module",
-  "scripts":{"start":"node scripts/serve.mjs","build":"node scripts/build.mjs","test":"node scripts/test.mjs","render":"node film/render.mjs","proof":"node film/render.mjs --proof"},
+  "name":"neko-launch", "private":true, "version":"2.4.0","type":"module",
+  "scripts":{"start":"npm run build && node scripts/serve.mjs","build":"node scripts/build.mjs","test":"node scripts/test.mjs","render":"node film/render.mjs","proof":"node film/render.mjs --proof"},
   "dependencies":{"fflate":"0.8.4","jsqr":"1.4.0","playwright":"1.66.0","pngjs":"7.0.0","qrcode":"1.5.4","three":"0.187.0"}
 }
