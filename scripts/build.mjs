@@ -34,7 +34,7 @@ assert.equal(files[current].slice(0,2).toString(),'PK');
 console.log('Browser update',latest.version,latest.bytes,latest.sha256);
 // Render the current version into static HTML so downloads also work without JavaScript.
 const values={version:latest.version,sha256:latest.sha256,size:(latest.bytes/1e6).toFixed(2)+' MB'};
-let html=files['index.html'].toString().replace(/\{\{(version|sha256|size)\}\}/g,(_,key)=>values[key]);
+let html=fs.readFileSync('scripts/home.template.html','utf8').replace(/\{\{(version|sha256|size)\}\}/g,(_,key)=>values[key]);
 assert.ok(!html.includes('{{') && html.includes('<code>'+values.sha256+'</code>'));
 const links=[...html.matchAll(/href="([^"]+\.apk)" download="([^"]+)"/g)];
 assert.equal(links.length,3);
@@ -48,7 +48,7 @@ for(const id of films){
  assert.ok(files['media/'+id+'.vtt'].toString().startsWith('WEBVTT'));
  assert.equal(files['media/'+id+'.mp4'].subarray(4,8).toString(),'ftyp');
 }
-files._headers=Buffer.from(files._headers.toString().replaceAll('{{version}}',latest.version));
+files._headers=Buffer.from(files._headers.toString().replace(/Neko-[0-9.]+\.apk/g,path.basename(current)));
 const siteURL=process.argv[2]||process.env.SITE_URL||'https://nekobrowser.vercel.app/';
 {
  const base=new URL(siteURL);
@@ -61,6 +61,11 @@ const siteURL=process.argv[2]||process.env.SITE_URL||'https://nekobrowser.vercel
  console.log('Decoded install QR',link);
 }
 files['index.html']=Buffer.from(html);
+// Production also serves site/ directly. Keep that entry point and the built bundle identical.
+for(const file of ['index.html','_headers','media/install.png']){
+ const target='site/'+file;
+ if(!fs.existsSync(target)||!fs.readFileSync(target).equals(files[file]))fs.writeFileSync(target,files[file]);
+}
 for(const m of html.matchAll(/(?:href|src)="\.\/([^"]+)"/g))assert.ok(files[m[1]],'Missing '+m[1]);
 for(const [n,b] of Object.entries(files)){
  if(/\.(js|css|txt|svg|html|vtt)$/.test(n))assert.ok(!/Neko\.post\(|window\.Neko\b|[A-Za-z]:[\\/](?:Users|Projects)\b|password\.txt|\.p12\b|Neko-2\.0-Source|Website-Prompt/.test(b.toString()),'Unexpected private content in '+n);

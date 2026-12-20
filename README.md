@@ -22,11 +22,11 @@ The build verifies the APK, checks the static asset list and creates `dist/` and
 
 ## Publish
 
-The production build serves dist/ on https://nekobrowser.vercel.app/. Run npm run build and npm test before pushing. After deployment, run npm test -- https://nekobrowser.vercel.app/ to check the public release.
+The production build prepares both site/ and dist/ on https://nekobrowser.vercel.app/. Run npm run build and npm test before pushing. After deployment, run npm test -- https://nekobrowser.vercel.app/ to check the public release.
 
 ## Signed release
 
-The signed Neko-2.4.0.apk is build 10 for Android 9+ and contains 1,844,214 bytes. The build reads site/downloads/latest.json to render the version, size, three download links and SHA-256. Keep the versioned APK and the feed together when publishing. The source HTML is a build template. The previous launch APK remains available to old links.
+The signed Neko-2.4.0.apk is build 10 for Android 9+ and contains 1,844,214 bytes. The build reads site/downloads/latest.json to render the version, size, three download links and SHA-256. Keep the versioned APK and the feed together when publishing. Edit scripts/home.template.html and run npm run build. Include the generated site/index.html, site/_headers and site/media/install.png when committing. The previous launch APK remains available to old links.
 
 ## Film gallery
 

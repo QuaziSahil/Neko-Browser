@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neko Browser {{version}} for Android — Small browser. Big entrance.</title>
+<meta name="description" content="Get Neko Browser {{version}} for Android. Scan QR codes, block trackers with Ultra Shields, organise tabs and play supported audio with your screen off. Only {{size}}.">
+<link rel="canonical" href="https://nekobrowser.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neko Browser {{version}} for Android">
+<meta property="og:description" content="Live QR scanning, Ultra Shields and screen-off audio in a {{size}} browser. See what’s new and download the signed APK.">
+<meta property="og:image" content="https://nekobrowser.vercel.app/media/premiere.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffdf6">
+<link rel="icon" href="./media/mark.svg" type="image/svg+xml">
+<link rel="preload" href="./media/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./responsive.css"><script src="./app.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" width="0" height="0"><defs><path id="i-download" d="M12 3v12l-5-5m5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3" /><path id="i-spark" d="M9 5q.5 8 7 8-7 1-7 9-1-8-7-9 6 0 7-8Zm9-3q0 4 4 5-4 0-4 4-1-4-4-4 3-1 4-5Z" /><path id="i-menu" d="M3 6h18M3 12h18M3 18h13" /><path id="i-shield" d="M12 2C9 4 6 5 3.5 5.5v6q0 6.5 8.5 10.5 8.5-4 8.5-10.5v-6Q16 5 12 2ZM8.5 12l2.3 2.3 5-5.3" /><path id="i-book" d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v15" /><path id="i-mask" d="M2 7Q7 7 12 9Q17 7 22 7v5q-1 9-10 4Q3 21 2 12ZM6 12l2 1m8 0 2-1" /><path id="i-flash" d="M13 2L3 14h8l-1 8 11-13h-9Z" /><path id="i-split" d="M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2ZM12 4v16" /><path id="i-tabs" d="M8 4h10q2 0 2 2v10q0 2-2 2H8q-2 0-2-2V6q0-2 2-2ZM3 9v10q0 2 2 2h10" /><path id="i-copy" d="M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2ZM15 4H5Q3 4 3 6v10" /><path id="i-desktop" d="M2 5q0-2 2-2h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM12 17v4m-5 0h10" /><path id="i-play" d="M9 6.5 18 12l-9 5.5Z" fill="currentColor"/><path id="i-replay" d="M20 11a8.2 8.2 0 1 0-1.3 6M20 5v6h-6" /><path id="i-close" d="M5 5l14 14M5 19 19 5" /><path id="i-expand" d="M3 9V3h6m6 0h6v6M9 21H3v-6m18 0v6h-6" /><path id="i-qr" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3v4m7-7v3m-3 4h3" /><path id="i-hand" d="M8 12V4a2 2 0 0 1 4 0v7-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v4q0 7-7 7-4 0-6-3l-4-5q-1-3 2-3l3 2Z" /><path id="i-audio" d="M3 11v2m4-7v12m5-15v18m5-15v12m4-7v2"/><path id="i-arrow" d="M4 12h16m-7-7 7 7-7 7"/><path id="i-back" d="M20 12H4m7-7-7 7 7 7"/><path id="i-update" d="M3 11a9 9 0 1 1 3 8M3 4v7h7m2-4v6l3 2"/></defs></svg>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap navbar"><a class="brand" href="#top" aria-label="Neko home"><img alt="" src="./media/mark.svg" width="46" height="44"><b>neko<span>.</span></b></a>
+<nav id="links" aria-label="Main"><a href="#features">What’s new</a><a href="#playground">Playground</a><a href="#films">Films</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
+<div class="tools"><button type="button" id="effects" role="switch" aria-checked="true" aria-label="Visual effects"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-spark"/></svg>Effects <span></span></button><a class="action get" href="./downloads/Neko-{{version}}.apk" download="Neko-{{version}}.apk"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-download"/></svg>Download APK</a>
+<button id="menu" aria-label="Navigation menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-menu"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="hero">
+ <div class="wrap">
+  <div class="intro">
+   <a class="edition" href="#features"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-flash"/></svg> Neko Browser {{version}} <svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-arrow"/></svg></a>
+   <h1>Small browser.<br><em>Big entrance<span>.</span><svg viewBox="0 0 560 37" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff6aa5" d="M0 23Q200-9 492 6L456 8 555 18Q224 11 20 35L56 26ZM273 23Q410 12 538 24L491 27Q405 22 273 28Z"/></svg></em></h1>
+   <p>Scan a QR code, block trackers with Ultra Shields and play supported audio with your screen off.</p>
+   <div class="actions"><a class="action get" href="./downloads/Neko-{{version}}.apk" download="Neko-{{version}}.apk"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-download"/></svg>Download APK</a><button class="action watch" aria-haspopup="dialog" data-film="premiere"><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg></span>Watch 20s film</button></div>
+   <div class="specs"><span><svg viewBox="0 0 24 18" aria-hidden="true" width="24"><path d="M1 16A11 11 0 0 1 23 16Z" fill="currentColor"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 2l4 6m12-6-4 6"/><g fill="white"><circle cx="7" cy="12" r="1.1"/><circle cx="17" cy="12" r="1.1"/></g></svg>Android 9+</span><b>✦</b>{{size}}<b>✦</b>Version {{version}}</div>
+  </div>
+  <div class="stage">
+   <div class="panel"><div class="sky"></div></div>
+   <div class="art">
+    <div class="device hero-phone"><img src="./media/morning.webp" width="750" height="1648" fetchpriority="high" alt="Neko Home with the pink QR scanner, morning artwork and a saved Tab Bento"></div>
+    <svg class="sparks" viewBox="0 0 830 720" fill="none" aria-hidden="true" stroke="#211d49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<defs><path id="shine" fill="#ffdc57" d="M0-37Q3-5 30 0Q4 4 0 37Q-4 4-30 0Q-3-4 0-37"/><g id="chunk"><path fill="#fff" d="M-17-17h34v34h-34Z"/><path fill="#baacff" d="m17-17 12-9V8l-12 9Z"/><path fill="#e4dfff" d="m-17-17 12-9h34l-12 9Z"/></g></defs>
+<use href="#shine" transform="translate(285 134) rotate(9) scale(.88)"/>
+<use href="#shine" transform="translate(718 295) rotate(-9) scale(1.06)"/>
+<use href="#shine" transform="translate(750 258) scale(.44)"/>
+<use href="#shine" transform="translate(59 531) rotate(-10) scale(.83)"/>
+<use href="#shine" transform="translate(263 618) rotate(5) scale(.59)"/>
+<use href="#chunk" transform="translate(674 548) rotate(21) scale(.94)"/>
+<use href="#chunk" transform="translate(728 578) rotate(-12) scale(.45)"/>
+<use href="#chunk" transform="translate(188 246) rotate(-21) scale(.65)"/>
+<g fill="#ff6aa5"><circle cx="261" cy="557" r="8"/><circle cx="328" cy="168" r="5"/><circle cx="680" cy="346" r="7"/></g>
+<path d="M306 268l5-33m10 39 27-27m-20 41 28-9m-216 244-41 19" stroke-width="5"/>
+</svg>
+    <button class="fly" data-cat aria-label="Tap Neko for a Sakuga burst"><img width="231" height="164" src="./media/cat.svg" alt=""></button>
+    <div class="tab-burst" aria-hidden="true"><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-tabs"/></svg>Tab Bento</span><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-qr"/></svg>Live QR</span></div>
+    <img class="sfx" width="213" height="130" src="./media/impact.svg" alt="">
+   </div>
+  </div>
+ </div>
+</section>
+<div class="ribbon"><div class="wrap"><a href="#playground" data-open="0"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-flash"/></svg>Sakuga FX</a><b aria-hidden="true">✦</b><a href="#shields"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-shield"/></svg>Ultra Shields</a><b aria-hidden="true">✦</b><a href="#scanner"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-qr"/></svg>Live QR</a><b aria-hidden="true">✦</b><a href="#private"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-mask"/></svg>Private tabs</a><b aria-hidden="true">✦</b><a href="#bento"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-tabs"/></svg>Tab Bento</a><b aria-hidden="true">✦</b><a href="#audio"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-audio"/></svg>Audio</a></div></div>
+<section class="wrap pad" id="features" aria-labelledby="new-title">
+ <div class="heading"><div><div class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-spark"/></svg> Neko Browser {{version}}</div><h2 id="new-title">What’s <em>new?</em></h2></div>
+ <p>Take a closer look at the new controls. <br>Tap any screen for a full preview.</p></div>
+ <div class="shots"><article id="scanner">
+ <button type="button" class="panel-shot" aria-label="Open Live QR scanner preview" aria-haspopup="dialog">
+  <img src="./media/scan.webp" alt="Neko Live QR scanner controls" loading="lazy" width="750" height="1648">
+  <span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-expand"/></svg></span>
+ </button>
+ <h3>Live QR scanner</h3><p>Point the camera at a code and review the address before opening it. Scan a screenshot or a code on the page, too.</p>
+ <details class="how"><summary>How to use it<i></i></summary><div><strong>Home → pink scanner button</strong> The camera stays inside Neko. Use Scan QR in the menu for images or the current page. Optional history expires after 24 hours.</div></details>
+</article>
+<article id="shields">
+ <button type="button" class="panel-shot" aria-label="Open Ultra Shields preview" aria-haspopup="dialog">
+  <img src="./media/ultra.webp" alt="Neko Ultra Shields controls" loading="lazy" width="750" height="1648">
+  <span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-expand"/></svg></span>
+ </button>
+ <h3>Ultra Shields</h3><p>Block extra tracking requests, popups and ad frames. Pick an element with Ad Eraser to hide it on that site.</p>
+ <details class="how"><summary>How to use it<i></i></summary><div><strong>Menu → Shields → Ultra</strong> See blocked hosts in Privacy receipt. Use Repair this tab if a login or video stops working. Some ads can still appear.</div></details>
+</article>
+<article id="privacy">
+ <button type="button" class="panel-shot" aria-label="Open Disposable tabs preview" aria-haspopup="dialog">
+  <img src="./media/privacy.webp" alt="Neko Disposable tabs controls" loading="lazy" width="750" height="1648">
+  <span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-expand"/></svg></span>
+ </button>
+ <h3>Disposable tabs</h3><p>Give one site its own temporary storage. Close all your private tabs automatically after time away.</p>
+ <details class="how"><summary>How to use it<i></i></summary><div><strong>Menu → Privacy controls</strong> Choose 1, 5 or 15 minutes. Private sites can’t use your camera or microphone. Private tabs need a WebView with multiple profiles.</div></details>
+</article>
+<article id="icons">
+ <button type="button" class="panel-shot" aria-label="Open Living tab icons preview" aria-haspopup="dialog">
+  <img src="./media/art.webp" alt="Neko Living tab icons controls" loading="lazy" width="750" height="1648">
+  <span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-expand"/></svg></span>
+ </button>
+ <h3>Living tab icons</h3><p>Pick from 20 icons and six colours. Neko fills in missing site icons with artwork or initials.</p>
+ <details class="how"><summary>How to use it<i></i></summary><div><strong>Menu → Neko tools → Living tab icons</strong> Try Animated for motion when you switch tabs. Choose Original for site icons, Manga for custom artwork or Minimal for initials.</div></details>
+</article>
+<article id="audio">
+ <button type="button" class="panel-shot" aria-label="Open Screen-off audio preview" aria-haspopup="dialog">
+  <img src="./media/listen.webp" alt="Neko Screen-off audio controls" loading="lazy" width="375" height="824">
+  <span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-expand"/></svg></span>
+ </button>
+ <h3>Screen-off audio</h3><p>Keep a supported player going while you switch apps or lock your screen. Pause or stop with Android’s media controls.</p>
+ <details class="how"><summary>How to use it<i></i></summary><div><strong>Menu → Media → Screen-off audio</strong> Start playback in a regular tab and choose Keep page playing. Leave the tab selected. A site or your phone can still pause playback.</div></details>
+</article>
+<article id="updates">
+ <button type="button" class="panel-shot" aria-label="Open Updates in Neko preview" aria-haspopup="dialog">
+  <img src="./media/updater.webp" alt="Neko Updates in Neko controls" loading="lazy" width="750" height="1648">
+  <span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-expand"/></svg></span>
+ </button>
+ <h3>Updates in Neko</h3><p>Get a prompt when a new version is ready. Neko checks the APK and signing certificate before Android asks you to install.</p>
+ <details class="how"><summary>How to use it<i></i></summary><div><strong>Menu → Updates → Check for updates</strong> Use a regular tab. Automatic checks run on startup when due. Save unfinished work, tap Download &amp; update, confirm in Android and reopen Neko.</div></details>
+</article>
+</div>
+</section>
+<section id="playground" class="pad">
+ <div class="wrap">
+  <h2 class="center">Take it for a <em>spin.</em><svg aria-hidden="true" width="55" height="55" viewBox="0 0 55 55"><path d="M4 31 9 4l6 3-6 25zm13 4 21-27 6 7-24 24zm7 9 28-10v8l-27 7z" fill="#ff6aa5"/></svg></h2>
+  <div class="demo">
+   <div class="demo-art"><div class="device demo-phone"><div class="display">
+     <img loading="lazy" class="capture" src="./media/morning.webp" alt="Neko Home" width="750" height="1648">
+     <img loading="lazy" class="reveal" src="./media/Reader.png" width="720" height="1520" alt="Neko Reader showing Canopy (botany)" hidden>
+     <button id="hot-cat" data-cat aria-label="Tap the flying cat"></button>
+     <div id="hot-level" hidden><button data-level="0" aria-label="Show Standard blocking"></button><button data-level="1" aria-label="Show Strong blocking"></button><button data-level="2" aria-label="Show Ultra blocking"></button><button data-level="3" aria-label="Show Custom blocking"></button></div>
+     <button id="hot-read" aria-label="Toggle Reader mode" hidden></button>
+   </div></div></div>
+   <div class="demos">
+    <p class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-hand"/></svg>Interactive demo</p>
+    <div class="choice"><h3><button aria-expanded="true" aria-controls="demo-0" data-demo="0"><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-flash"/></svg></span>Sakuga FX<i></i></button></h3><div id="demo-0" ><p>Tap the cat to send ink, cubes and hand-drawn lettering flying across the screen.</p><button class="mini" id="burst"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-spark"/></svg>Tap the cat</button></div></div><div class="choice"><h3><button aria-expanded="false" aria-controls="demo-1" data-demo="1"><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-shield"/></svg></span>Shields<i></i></button></h3><div id="demo-1" hidden><p>Choose how Neko filters ads and trackers.</p><div class="levels"><button data-level="0">Standard</button><button data-level="1">Strong</button><button data-level="2">Ultra</button><button data-level="3">Custom</button></div><p id="explain" aria-live="polite"></p></div></div><div class="choice"><h3><button aria-expanded="false" aria-controls="demo-2" data-demo="2"><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-book"/></svg></span>Reader<i></i></button></h3><div id="demo-2" hidden><p>Turn a busy page into an article. Adjust the type, add notes or save the text for offline reading.</p><button class="mini" id="read">Open Reader</button></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="private"><div class="wrap">
+ <div class="nightcopy"><div class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-mask"/></svg>Incognito</div><h2>After <em>dark.</em></h2>
+ <p>Open a private session with its own Shields settings, or isolate a single site in a disposable tab. Set a timer to close private tabs when you leave Neko.</p>
+ <p>Sites can still see your IP address. Downloads and bookmarks can stay on your phone.</p></div>
+ <figure><div class="night"><img loading="lazy" src="./media/night.svg" width="400" height="210" alt="Neko flying over the hills at night"><div><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-mask"/></svg>Incognito <b><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-shield"/></svg>Shields on</b> Exit</div></div><figcaption>Private mode illustration · Screenshots are blocked in the app</figcaption></figure>
+</div></section>
+<section id="bento" class="wrap pad">
+ <div><div class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-tabs"/></svg> Workspaces</div><h2>One trip.<br><em>Twelve tabs.</em></h2>
+ <p>Pack the map, train times and that little ramen shop into one Tab Bento. Pick a cover and bring the whole trip back when you need it.</p>
+ <ul>
+ <li><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-split"/></svg><div><h3>Split view</h3><p>Keep the route open while you compare two hotels.</p></div></li>
+ <li><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-book"/></svg><div><h3>Research board</h3><p>Pin a quote, a note and a screenshot together. Reorder them as your plans change.</p></div></li>
+ <li><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-update"/></svg><div><h3>Time capsule</h3><p>Choose when to bring a workspace back. It’ll be ready the next time you open Neko after that.</p></div></li>
+ </ul><button type="button" class="mini" data-film="bento" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg> Watch Tab Bento</button></div>
+ <div class="trip-art" aria-label="Example trip in Neko"><div class="device"><img loading="lazy" src="./media/tabs.webp" width="750" height="1648" alt="Grouped Osaka tabs"></div><div class="device"><img loading="lazy" src="./media/spaces.webp" width="750" height="1648" alt="A four-tab Tokyo day workspace"></div><img loading="lazy" class="trip-cat" src="./media/cat.svg" width="231" height="164" alt=""></div>
+</section>
+<section id="films" class="pad"><div class="wrap">
+ <div class="heading"><div><div class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg> Neko Studio</div><h2>Watch the <em>films.</em></h2></div>
+ <p>Start with the release tour. Earlier films show the original designs and APK sizes.</p></div>
+ <div class="cinema"><figure class="film-card wide">
+ <button type="button" data-film="premiere" class="poster" aria-label="Play Meet Neko 2.4.0" aria-haspopup="dialog"><img loading="lazy" src="./media/premiere.webp" width="1280" height="720" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg></span><small>0:20</small></button>
+ <figcaption><small>Release film</small><h3>Meet Neko 2.4.0</h3><p>A first look at Live QR, Ultra Shields, Living tab icons and screen-off audio.</p></figcaption>
+</figure>
+<figure class="film-card tall">
+ <button type="button" data-film="bento" class="poster" aria-label="Play Tab Bento" aria-haspopup="dialog"><img loading="lazy" src="./media/bento.webp" width="504" height="896" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg></span><small>0:26</small></button>
+ <figcaption><small>Tokyo • Concept film</small><h3>Tab Bento</h3><p>Pick four pages for a day in Tokyo, give them a cover and reopen the set tomorrow.</p></figcaption>
+</figure>
+<figure class="film-card tall">
+ <button type="button" data-film="trip" class="poster" aria-label="Play One Trip, Twelve Tabs" aria-haspopup="dialog"><img loading="lazy" src="./media/trip.webp" width="504" height="896" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg></span><small>0:30</small></button>
+ <figcaption><small>Osaka • Concept film</small><h3>One Trip, Twelve Tabs</h3><p>From ramen to rail maps. Group trip research and compare two pages in split view.</p></figcaption>
+</figure>
+<figure class="film-card wide">
+ <button type="button" data-film="sakuga" class="poster" aria-label="Play Sakuga in motion" aria-haspopup="dialog"><img loading="lazy" src="./media/sakuga.webp" width="1280" height="720" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg></span><small>0:20</small></button>
+ <figcaption><small>From the archive</small><h3>Sakuga in motion</h3><p>Tap the cat for an ink burst, then switch from Shields to the night scene.</p></figcaption>
+</figure>
+<figure class="film-card tall">
+ <button type="button" data-film="announce" class="poster" aria-label="Play The flying cat" aria-haspopup="dialog"><img loading="lazy" src="./media/announce.webp" width="504" height="896" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg></span><small>0:20</small></button>
+ <figcaption><small>From the archive</small><h3>The flying cat</h3><p>Race past trackers with Neko and try a shortcut in the address bar.</p></figcaption>
+</figure>
+<figure class="film-card wide">
+ <button type="button" data-film="neko" class="poster" aria-label="Play Small browser. Big entrance." aria-haspopup="dialog"><img loading="lazy" src="./media/launch.webp" width="1280" height="720" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-play"/></svg></span><small>0:20</small></button>
+ <figcaption><small>Original launch film</small><h3>Small browser. Big entrance.</h3><p>The first tour of Neko Home, privacy controls and offline Reader.</p></figcaption>
+</figure>
+</div>
+</div></section>
+<section id="install" class="pad"><div class="wrap">
+ <div class="install-get"><h2>Get <em>Neko.</em></h2><p>Version {{version}} · Android 9+ · {{size}}</p>
+ <a class="action get" href="./downloads/Neko-{{version}}.apk" download="Neko-{{version}}.apk"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-download"/></svg>Download APK</a>
+ <div class="hash"><button id="copy"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-copy"/></svg><span aria-live="polite">Copy SHA-256</span></button><code>{{sha256}}</code></div>
+ </div>
+ <div class="steps"><h3>Install or update</h3>
+ <ol><li>Download <strong>Neko-{{version}}.apk</strong> and open it from Files.</li>
+ <li>If Android asks, allow that file manager to install apps.</li>
+ <li>Choose <strong>Install</strong> or, if you already have Neko, <strong>Update</strong> to keep your data.</li>
+ <li>Reopen Neko. You can turn the installer permission back off.</li></ol>
+ <p><strong>Next time</strong> · Use Menu → Updates in a regular tab. Android asks before installing.</p></div>
+ <!--QR-->
+</div></section>
+<section class="pad wrap faq" id="faq"><h2>Questions<em>?</em></h2><div>
+<details><summary>How do updates work?<i></i></summary><p>Install this APK once over your existing signed version. Neko checks for new versions on startup in regular tabs, usually once a day. You can turn this off or check manually in Menu → Updates. When prompted, tap Download &amp; update, allow the installer if requested and confirm in Android. Reopen Neko afterwards.</p></details>
+<details><summary>Can Shields stop every ad?<i></i></summary><p>Some ads still appear, especially video ads served by a site itself. Shields starts with 91,034 bundled domains and can check daily for updated filters. YouTube controls can hide feed clutter or Shorts. Player controls are experimental. Try Repair this tab if a page breaks.</p></details>
+<details><summary>Can I save pictures or videos?<i></i></summary><p>Hold a picture or video in a regular tab and choose the download action. Neko can save direct media files. Some embedded players, protected streams and signed-in sources don’t provide a download.</p></details>
+<details><summary>Does audio work with the screen off?<i></i></summary><p>Start a player, then choose Menu → Media → Screen-off audio. Keep that tab selected. Public audio files can play through Android. Sites including YouTube can restrict or stop playback.</p></details>
+<details><summary>What stays on my phone?<i></i></summary><p>Regular history, saved articles, notes, bookmarks and settings live in app storage. Neko has no account or cloud sync. Optional city weather sends a city lookup and coordinates to <a href="https://open-meteo.com/">Open-Meteo</a>. Filter and app updates contact their respective services.</p></details>
+<details><summary>What does Incognito protect?<i></i></summary><p>Private tabs skip history and session restore. Private websites can’t use the camera or microphone. Disposable tabs have their own temporary storage. Exit closes the private session. Downloads, bookmarks and copied text can remain. Sites can see your IP address.</p></details>
+<details><summary>What else is in Neko tools?<i></i></summary><p>Find duplicate tabs, track page changes, compare prices on return visits, revisit highlights and follow your saved articles with Reading relay. Explore Manga journey and Neko Passport or pick a new Home scene. In Turbo &amp; recovery, Weak network skips network images after a reload.</p></details>
+<details><summary>Which phones can run Neko?<i></i></summary><p>Use Android 9 or newer and keep Android System WebView up to date. Private and disposable tabs require a WebView that supports multiple profiles.</p></details>
+<details id="credits"><summary>Credits and licenses<i></i></summary>
+<p>Neko artwork, Android recordings and interface previews by Neko Studio. The previews use sample data. <a href="https://github.com/finktheartist/sakuga-vfx">Sakuga VFX</a> by Justin Finkelman (<a href="./notices/Sakuga.txt">MIT</a>). <a href="https://github.com/Outfitio/Outfit-Fonts">Outfit</a> by the Outfit Project Authors (<a href="./notices/Outfit.txt">OFL 1.1</a>).</p>
+<p>“<a href="https://en.wikipedia.org/wiki/Canopy_(botany)">Canopy (botany)</a>” by <a href="https://en.wikipedia.org/w/index.php?title=Canopy_(botany)&amp;action=history">Wikipedia contributors</a>. Excerpt shown on screen and reformatted in Reader under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Recordings edited for timing. Original synthesized soundtrack.</p>
+<p><a href="./notices/Credits.txt">Full credits and software notices</a> · <a href="./notices/GPL-3.txt">GPL 3.0</a> · <a href="./notices/Apache-2.txt">Apache 2.0</a> · <a href="./notices/Readability.txt">Readability</a></p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top" aria-label="Neko home"><img alt="" src="./media/mark.svg" width="46" height="44"><b>neko<span>.</span></b></a><span>Neko Browser {{version}} for Android</span><a href="#credits">Credits</a><a href="#top">Back to top</a></div></footer>
+<dialog id="preview" aria-labelledby="preview-name">
+ <div class="movie-top"><b id="preview-name"></b><button type="button" aria-label="Close preview" id="exit-preview"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-close"/></svg></button></div>
+ <img alt="">
+ <div class="filmtools"><button id="previous"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-back"/></svg>Previous</button><span id="count" aria-live="polite"></span><button id="next">Next<svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-arrow"/></svg></button></div>
+</dialog>
+<dialog id="movie" aria-labelledby="film-title">
+ <div class="movie-top"><b id="film-title"></b><button aria-label="Close film" id="close"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-close"/></svg></button></div>
+ <video controls playsinline preload="none"></video>
+ <div class="filmtools"><button id="pause">Play</button><button id="replay"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-replay"/></svg>Replay</button><button id="full"><svg aria-hidden="true" viewBox="0 0 24 24" class="i"><use href="#i-expand"/></svg>Fullscreen</button></div>
+ <p id="film-note" role="status"></p>
+</dialog>
+</body></html>
+
