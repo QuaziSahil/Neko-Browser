@@ -1,9 +1,9 @@
 {
   "package": "app.neko.browser",
-  "version": "2.4.0",
-  "code": 10,
-  "bytes": 1844214,
-  "sha256": "bbe35c6f4b208c4696781276db3f582c6344721bf3cb2fb9029c711815a9fd04",
-  "notes": "Scan QR codes inside Neko, try Ultra Shields, set a private tab timer and keep supported audio playing with the screen off.",
-  "url": "https://nekobrowser.vercel.app/downloads/Neko-2.4.0.apk"
+  "version": "2.5.0",
+  "code": 11,
+  "bytes": 1855027,
+  "sha256": "94dbfac3f85f51a4938cf662c5c54ecafaba4d20231412c8669422075259e3a5",
+  "notes": "Open Menu → Neko Lens to try 24 page styles, including Manga, Ink and Neon looks. Adjust photos, style individual elements and save a different look for each site.",
+  "url": "https://nekobrowser.vercel.app/downloads/Neko-2.5.0.apk"
 }
