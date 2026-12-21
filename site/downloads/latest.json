@@ -1,9 +1,9 @@
 {
   "package": "app.neko.browser",
-  "version": "2.5.0",
-  "code": 11,
-  "bytes": 1855027,
-  "sha256": "94dbfac3f85f51a4938cf662c5c54ecafaba4d20231412c8669422075259e3a5",
-  "notes": "Open Menu → Neko Lens to try 24 page styles, including Manga, Ink and Neon looks. Adjust photos, style individual elements and save a different look for each site.",
-  "url": "https://nekobrowser.vercel.app/downloads/Neko-2.5.0.apk"
+  "version": "2.6.0",
+  "code": 12,
+  "bytes": 1857919,
+  "sha256": "80d573de18f9995428e5cec9ce2789f6460de1aa9f1d9b8e1da7fd4d44bfbdb2",
+  "notes": "Ultra Shields closes detected empty ad gaps with a per-site switch. Neko Lens Comic studio customizes paper texture, panel frames, lettering and typeface; Bold covers more of the page while preserving functional layout.",
+  "url": "https://nekobrowser.vercel.app/downloads/Neko-2.6.0.apk"
 }
