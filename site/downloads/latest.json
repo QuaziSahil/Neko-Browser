@@ -1,9 +1,9 @@
 {
   "package": "app.neko.browser",
-  "version": "2.6.1",
-  "code": 13,
-  "bytes": 1858243,
-  "sha256": "357e0d9eaa1e4459085b5b63278dc4e968e107a40d0d1a52f8e3d7baf31971f1",
-  "notes": "Fixes IGN empty in-content ad gaps in Ultra Shields; 27 reserved layouts collapsed on the tested article without altering paragraphs, images or galleries. Comic studio and other features remain unchanged.",
-  "url": "https://nekobrowser.vercel.app/downloads/Neko-2.6.1.apk"
+  "version": "2.7.0",
+  "code": 14,
+  "bytes": 1863091,
+  "sha256": "808259b6a7da741cbee7749920c4960aae7985ee666ed67eb88197b32e01c097",
+  "notes": "Neko Lens gives articles continuous reading panels, bolder comic headings and more room for Bengali text. Preview all 24 looks and tap Reset to restore the original site. Ultra Shields now closes more empty mobile ad spaces on IGN.",
+  "url": "https://nekobrowser.vercel.app/downloads/Neko-2.7.0.apk"
 }

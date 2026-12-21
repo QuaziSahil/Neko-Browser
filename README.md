@@ -1,4 +1,4 @@
-# Neko Browser 2.5.0
+# Neko Browser 2.7.0
 
 The Android website includes six films, interactive demos, screen previews, the signed APK and its release feed. Keep the Android development project and signing files separate.
 
@@ -26,7 +26,7 @@ The production build prepares both site/ and dist/ on https://nekobrowser.vercel
 
 ## Signed release
 
-The signed Neko-2.5.0.apk is build 11 for Android 9+ and contains 1,855,027 bytes. The build reads site/downloads/latest.json to render the version, size, three download links and SHA-256. Keep the versioned APK and the feed together when publishing. Edit scripts/home.template.html and run npm run build. Include the generated site/index.html, site/_headers and site/media/install.png when committing. The 2.0 and 2.4.0 APKs remain available at their original links.
+The signed Neko-2.7.0.apk is build 14 for Android 9+ and contains 1,863,091 bytes. The build reads site/downloads/latest.json to render the version, size, three download links and SHA-256. Keep the versioned APK and the feed together when publishing. Edit scripts/home.template.html and run npm run build. Include the generated site/index.html, site/_headers and site/media/install.png when committing. Earlier APKs through 2.6.1 remain available at their original links.
 
 ## Film gallery
 

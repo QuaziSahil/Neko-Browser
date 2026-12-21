@@ -11,6 +11,7 @@ const archive='downloads/Neko-2.0.apk';
 const previous='downloads/Neko-2.4.0.apk';
 const prior='downloads/Neko-2.5.0.apk';
 const previous260='downloads/Neko-2.6.0.apk';
+const previous261='downloads/Neko-2.6.1.apk';
 const feed='downloads/latest.json';
 const latest=JSON.parse(fs.readFileSync('site/'+feed,'utf8'));
 assert.equal(latest.package,'app.neko.browser');
@@ -19,7 +20,7 @@ assert.ok(Number.isSafeInteger(latest.code)&&latest.code>=10);
 const current='downloads/Neko-'+latest.version+'.apk';
 assert.equal(latest.url,'https://nekobrowser.vercel.app/'+current);
 const films=['premiere','bento','trip','announce','sakuga','neko'];
-const allowed=['index.html','app.js','style.css','responsive.css','_headers',archive,previous,prior,previous260,feed,current,
+const allowed=['index.html','app.js','style.css','responsive.css','_headers',archive,previous,prior,previous260,previous261,feed,current,
  ...films.flatMap(id=>['media/'+id+'.mp4','media/'+id+'.vtt','media/'+(id==='neko'?'launch':id)+'.webp']),
  ...'morning scan standard strong ultra custom privacy art listen updater tabs spaces board'.split(' ').map(n=>'media/'+n+'.webp'),
  ...'Aggressive.png Home.png Reader.png Page.png Shields.png cat.svg clouds.svg core.js impact.svg mark.svg night.svg outfit.woff2 poster.webp streak.svg vista.svg'.split(' ').map(n=>'media/'+n),
@@ -32,6 +33,7 @@ const files=Object.fromEntries(allowed.map(n=>[n,fs.readFileSync('site/'+n)]));v
 assert.equal(hash(files[previous]),'bbe35c6f4b208c4696781276db3f582c6344721bf3cb2fb9029c711815a9fd04');
 assert.equal(hash(files[prior]),'94dbfac3f85f51a4938cf662c5c54ecafaba4d20231412c8669422075259e3a5');
 assert.equal(hash(files[previous260]),'80d573de18f9995428e5cec9ce2789f6460de1aa9f1d9b8e1da7fd4d44bfbdb2');
+assert.equal(hash(files[previous261]),'357e0d9eaa1e4459085b5b63278dc4e968e107a40d0d1a52f8e3d7baf31971f1');
 assert.ok(files[feed].length<=8192);
 assert.ok(latest.bytes>0 && latest.bytes<2000000);
 assert.equal(files[current].length,latest.bytes);

@@ -38,7 +38,7 @@ async function film(pg,click,id,first=false){
  await pg.locator('#pause')[click]();
  assert.ok(await v.evaluate((v,d)=>v.paused&&Math.abs(v.duration-d)<.1,duration));
  await v.evaluate(v=>{v.textTracks[0].mode='hidden';v.currentTime=13.7});
- await pg.waitForFunction(()=>document.querySelector('video').textTracks[0].cues?.length>3);
+ await pg.waitForFunction(()=>document.querySelector('video track').readyState===2&&document.querySelector('video').textTracks[0].cues?.length>3);
  assert.ok(await v.evaluate((v,d)=>{const cues=v.textTracks[0].cues;return Math.abs(cues[cues.length-1].endTime-d)<.1},duration));
  await pg.locator('#replay')[click]();
  await pg.waitForFunction(()=>document.querySelector('video').currentTime<1&&!document.querySelector('video').paused);
